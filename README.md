@@ -1,17 +1,28 @@
-# Brain Tumor MRI Classification Using Vision Transformer (ViT)
+# Brain Tumor MRI Classification using Vision Transformer (ViT)
 
 ## Project Overview
 
-This project uses Deep Learning and a Vision Transformer (ViT) architecture to classify brain MRI images into four categories:
+This project focuses on classifying brain MRI images into four categories using Deep Learning and a Vision Transformer (ViT) architecture.
+
+The objective is to build an image classification model that can identify different brain tumor categories from MRI scans.
+
+The project uses transfer learning with a pretrained Vision Transformer and fine-tuning to improve classification performance.
+
+**This project is intended for educational and research purposes only. It is not a medical diagnostic tool.**
+
+## Dataset
+
+**Dataset:** Brain Tumor MRI Dataset  
+**Source:** Kaggle – [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset)
+
+The dataset contains four categories:
 
 1. Glioma
 2. Meningioma
 3. No Tumor
 4. Pituitary
 
-The objective is to develop an automated image classification model using transfer learning and fine-tuning to identify different brain tumor categories from MRI images.
-
-**Note:** This is an educational machine learning project and is not intended for clinical diagnosis.
+The dataset is organized into Training and Testing directories.
 
 ## Technologies Used
 
@@ -19,144 +30,200 @@ The objective is to develop an automated image classification model using transf
 - TensorFlow
 - Keras
 - KerasHub
-- Vision Transformer (ViT)
 - NumPy
 - Pandas
 - Matplotlib
 - Scikit-learn
 - Jupyter Notebook
-- VS Code
-
-## Dataset
-
-**Dataset:** Brain Tumor MRI Dataset
-
-**Source:** [Kaggle – Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset)
-
-The dataset contains four categories:
-
-- Glioma
-- Meningioma
-- No Tumor
-- Pituitary
-
-The project uses separate Training and Testing directories.
-
-The test dataset contains 1,600 MRI images.
+- Vision Transformer (ViT)
+- Deep Learning
+- Transfer Learning
 
 ## Model Architecture
 
-The project uses a pretrained Vision Transformer (ViT) model with transfer learning.
+This project uses a pretrained Vision Transformer (ViT-Base Patch16 224) architecture.
+
+**Model configuration:**
+- Architecture: Vision Transformer
+- Backbone: ViT-Base
+- Patch Size: 16 × 16
+- Input Image Size: 224 × 224
+- Batch Size: 8
+- Framework: TensorFlow and Keras
 
 ### Training Approach
 
-- Pretrained ViT backbone.
-- Transfer learning with a classification head.
-- Fine-tuning of the final transformer encoder block.
-- Image resizing to 224 × 224.
-- Batch size of 8.
-- Data augmentation.
-- Adam optimizer.
-- Sparse categorical cross-entropy loss.
-- Early stopping.
-- Model checkpointing.
+The model was developed using transfer learning.
+
+The training process included:
+
+1. MRI image preprocessing and resizing.
+2. Data augmentation.
+3. Loading a pretrained Vision Transformer.
+4. Freezing the pretrained backbone initially.
+5. Fine-tuning the final transformer encoder block.
+6. Training and evaluating the classification model.
 
 ## Model Performance
 
-The final evaluated model achieved the following results:
+The final model was evaluated using the testing dataset.
 
 | Evaluation Metric | Result |
 |---|---:|
 | Accuracy | 73.06% |
-| Precision (Macro) | 72.72% |
-| Recall (Macro) | 73.06% |
-| F1-Score (Macro) | 71.95% |
-| ROC-AUC (Macro) | 0.9011 |
+| Precision | 72.72% |
+| Recall | 73.06% |
+| F1-Score | 71.95% |
+| ROC-AUC | 0.9011 |
 
-These results were obtained from the test dataset. Performance may vary with different datasets and evaluation conditions.
+The reported Precision, Recall and F1-Score are macro-averaged metrics. ROC-AUC represents the macro One-vs-Rest score.
 
 ## Project Features
 
-- Four-class brain MRI classification.
-- Vision Transformer architecture.
+- Brain MRI image classification into four categories.
+- Vision Transformer-based image classification.
 - Transfer learning and fine-tuning.
+- Image preprocessing and augmentation.
 - Training and validation performance visualization.
 - Confusion matrix.
-- Classification report.
-- Class-wise performance analysis.
-- Multiclass ROC-AUC evaluation.
+- Classification performance evaluation.
+- Multiclass ROC-AUC analysis.
+- Class-wise performance visualization.
 - Gradient-based input saliency visualization.
 - Misclassified MRI image analysis.
-- Saved trained model.
 
-## Visualizations
+## Project Visualizations
 
-The project includes visualizations such as:
+The `images/` directory contains the visual outputs generated during the project.
 
-- Class distribution.
-- Sample MRI images.
-- Training accuracy and loss.
-- Confusion matrix.
-- Class-wise performance.
-- Multiclass ROC curves.
-- Gradient-based saliency maps.
-- Misclassified MRI images.
+| Visualization | File |
+|---|---|
+| Augmented MRI Images | `agumented_mri_images.png` |
+| Class Distribution | `class_distribution.png` |
+| MRI Class Distribution | `MRI_class_distribution.png` |
+| Sample MRI Images | `sample_MRI_images.png` |
+| Training History | `vit_training_history.png` |
+| Confusion Matrix | `vit_confusiion_matrix.png` |
+| Multiclass ROC-AUC | `vit_multiclass_roc_auc.png` |
+| Class-wise Performance | `vit_classwise_performance.png` |
+| Gradient Saliency | `gradient_saliency.png` |
+| Misclassified MRI Images | `misclassified_mri_images.png` |
 
-## Installation
+## Trained Model
 
-Clone the repository:
+The final trained Vision Transformer model is hosted on Hugging Face.
+
+**Model Repository:**
+
+[Brain Tumor ViT Classifier – Hugging Face](https://huggingface.co/varuuun01/brain-tumor-vit-classifier)
+
+**Model File:** `Brain_Tumor_ViT_Final.keras`
+
+The trained model can be accessed from the Hugging Face repository.
+
+## Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/YOUR_GITHUB_USERNAME/Brain-Tumor-MRI-Classification.git
 ```
 
-Navigate into the project:
+### 2. Navigate to the Project Directory
 
 ```bash
 cd Brain-Tumor-MRI-Classification
 ```
 
-Install the required libraries:
+### 3. Create a Virtual Environment (Recommended)
 
 ```bash
-pip install tensorflow keras keras-hub numpy pandas matplotlib scikit-learn
+python -m venv venv
 ```
 
-Open the Jupyter Notebook in VS Code and execute the cells.
+Activate the environment on Windows:
 
-**Dataset setup:** Download the Kaggle dataset and place the extracted Training and Testing folders in the project directory, matching the paths used in the notebook.
-
-## Saved Model
-
-Final trained model:
-
-`Brain_Tumor_ViT_Final.keras`
-
-The saved model can be loaded using:
-
-```python
-import tensorflow as tf
-
-model = tf.keras.models.load_model(
-    "Brain_Tumor_ViT_Final.keras"
-)
+```powershell
+venv\Scripts\activate
 ```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Download the Dataset
+
+Download the Brain Tumor MRI Dataset from Kaggle and organize it into the following structure:
+
+```text
+brain tumor project_dataset/
+│
+├── Training/
+│   ├── glioma/
+│   ├── meningioma/
+│   ├── notumor/
+│   └── pituitary/
+│
+└── Testing/
+    ├── glioma/
+    ├── meningioma/
+    ├── notumor/
+    └── pituitary/
+```
+
+### 6. Run the Notebook
+
+Open the Jupyter Notebook:
+
+`Brain_Tumor_MRI_Classification.ipynb`
+
+Run the notebook cells to explore preprocessing, training, evaluation and visualizations.
+
+## Repository Structure
+
+```text
+Brain_Tumor_MRI_Classification/
+│
+├── images/
+│   ├── agumented_mri_images.png
+│   ├── class_distribution.png
+│   ├── gradient_saliency.png
+│   ├── misclassified_mri_images.png
+│   ├── MRI_class_distribution.png
+│   ├── sample_MRI_images.png
+│   ├── vit_classwise_performance.png
+│   ├── vit_confusiion_matrix.png
+│   ├── vit_multiclass_roc_auc.png
+│   └── vit_training_history.png
+│
+├── Brain_Tumor_MRI_Classification.ipynb
+├── Brain_Tumor_ViT_Final.keras
+├── best_vit_model.keras
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
+
+*Note: The trained model files are hosted separately on Hugging Face rather than included in the regular GitHub upload.*
 
 ## Future Improvements
 
-- K-fold cross-validation.
-- Test-time augmentation.
-- Hyperparameter optimization.
-- Improved model performance.
-- Additional explainability techniques.
-- Deployment using Streamlit.
+- Experiment with additional Vision Transformer configurations.
+- Improve classification performance through hyperparameter optimization.
+- Explore ensemble learning approaches.
+- Evaluate model generalization on additional MRI datasets.
+- Develop a user-friendly web application for model demonstration.
 
 ## Author
 
 **Varun Kumar**
 
-Machine Learning and Deep Learning Project
+Hugging Face: [varuuun01](https://huggingface.co/varuuun01)
 
 ## Disclaimer
 
-This project is developed for educational and research purposes only. Predictions should not be used as a substitute for professional medical examination or diagnosis.
+This project is developed for academic, educational and research purposes.
+
+The model predictions should not be considered medical advice or used as a substitute for professional medical diagnosis.
