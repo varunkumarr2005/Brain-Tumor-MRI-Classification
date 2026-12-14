@@ -1,0 +1,9 @@
+tensorflow
+keras
+keras-hub
+numpy
+pandas
+matplotlib
+scikit-learn
+Pillow
+jupyter
